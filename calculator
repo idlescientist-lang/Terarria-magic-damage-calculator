@@ -1,0 +1,214 @@
+# terarria magic damage per bar of mana and damage per second calculator
+# user input
+# weapon related inputs
+# w = weapon related variable
+wdam = float(input("What is your weapon's damage? \n"))
+wmana_cost = float(input("What is your weapon's mana cost? \n"))
+crit_prompt = input("does your weapon have a normal crit chance? \n")
+if("y" in crit_prompt):
+    wcrit_chance = .04
+    wcrit_chance_dirty = ".04"
+elif("Y" in crit_prompt):
+    wcrit_chance = .04
+    wcrit_chance_dirty = ".04"
+elif("n" in crit_prompt):
+    wcrit_chance_dirty = input("what is your weapon's crit chance? ")
+elif("N" in crit_prompt):
+    wcrit_chance_dirty = input("what is your weapon's crit chance? ")
+else:
+    if("%" in crit_prompt):
+        wcrit_chance = float(crit_prompt.strip("%")) / 100
+    elif("." in crit_promp):
+        wcrit_chance = float(crit_prompt)
+    else:
+        wcrit_chance = float(crit_prompt) / 100
+if("%" in wcrit_chance_dirty):
+    wcrit_chance = float(wcrit_chance_dirty.strip("%")) / 100
+elif("." in wcrit_chance_dirty):
+    wcrit_chance = float(wcrit_chance_dirty)
+else:
+    wcrit_chance = float(wcrit_chance_dirty) / 100
+wuse_tick = float(input("What is your weapon's use time? \n"))
+# baseline inputs
+# g = baseline variable
+gmana_max = float(input("What is your base maximum mana? \n"))
+# armor related inputs
+# c = armor related variable
+cmana_max = float(input("What is your armor's combined maximum mana addition?\n"))
+cdam_mod_dirty = input("What is your armor's combined damage modifier? \n")
+if("%" in cdam_mod_dirty):
+    cdam_mod = float(cdam_mod_dirty.strip("%")) / 100
+elif("." in cdam_mod_dirty):
+    cdam_mod = float(cdam_mod_dirty)
+else:
+    cdam_mod = float(cdam_mod_dirty) / 100
+cmana_cost_mod_dirty = input("What is your armor's combined reduced mana cost reduction? \n")
+if("%" in cmana_cost_mod_dirty):
+    cmana_cost_mod = abs(float(cmana_cost_mod_dirty.strip("%"))) / 100
+elif("." in cmana_cost_mod_dirty):
+    cmana_cost_mod = abs(float(cmana_cost_mod_dirty))
+else:
+    cmana_cost_mod = abs(float(cmana_cost_mod_dirty)) / 100
+ccrit_chance_dirty = input("What is your armor's combined crit chance modifier? \n")
+if("%" in ccrit_chance_dirty):
+    ccrit_chance = float(ccrit_chance_dirty.strip("%")) / 100
+elif("." in ccrit_chance_dirty):
+    ccrit_chance = float(ccrit_chance_dirty)
+else:
+    ccrit_chance = float(ccrit_chance_dirty) / 100
+# accessory related inputs
+# a = accessory related variable
+adam_mod_dirty = input("what is the combined damage modifier of your accessories? \n")
+if("%" in adam_mod_dirty):
+    adam_mod = float(adam_mod_dirty.strip("%")) / 100
+elif("." in adam_mod_dirty):
+    adam_mod = float(adam_mod_dirty)
+else:
+    adam_mod = float(adam_mod_dirty) / 100
+amana_max = float(input("What is the combined maximum mana addition of your accessories? \n"))
+acrit_chance_dirty = input("what is the combined crit chance modifier of your accessories? \n")
+if("%" in acrit_chance_dirty):
+    acrit_chance = float(acrit_chance_dirty.strip("%")) / 100
+elif("." in acrit_chance_dirty):
+    acrit_chance = float(acrit_chance_dirty)
+else:
+    acrit_chance = float(acrit_chance_dirty) / 100
+amana_cost_mod_dirty = input("what is the combined mana cost reduction of your accessories? \n")
+if("%" in amana_cost_mod_dirty):
+    amana_cost_mod = abs(float(amana_cost_mod_dirty.strip("%"))) / 100
+elif("." in amana_cost_mod_dirty):
+    amana_cost_mod = abs(float(amana_cost_mod_dirty))
+else:
+    amana_cost_mod = abs(float(amana_cost_mod_dirty)) / 100
+# buff related inputs
+# b = potion and food buff related variable
+pow_prompt = input("Did you drink a magic power potion? \n")
+if("y" in pow_prompt):
+    bdam_mod = .2
+elif("Y" in pow_prompt):
+    bdam_mod = .2
+elif("n" in pow_prompt):
+    bdam_mod = .0
+elif("N" in pow_prompt):
+    bdam_mod = .0
+else:
+    print("Answer the question yes or no, try again.")
+    exit()
+rag_prompt = input("Did you drink a rage potion? \n")
+if("y" in rag_prompt):
+    bcrit_chance = .1
+elif("y" in rag_prompt):
+    bcrit_chance = .1
+elif("y" in rag_prompt):
+    bcrit_chance = .0
+elif("y" in rag_prompt):
+    bcrit_chance = .0
+else:
+    print("Answer the question yes or no, try again.")
+    exit()
+wra_prompt = input("Did you drink a wrath potion? \n")
+if("y" in wra_prompt):
+    bdam_mod = bdam_mod + .1
+elif("Y" in wra_prompt):
+    bdam_mod = bdam_mod + .1
+elif("n" in wra_prompt):
+    bdam_mod = bdam_mod + .0
+elif("N" in wra_prompt):
+    bdam_mod = bdam_mod + .0
+else:
+    print("Answer the question yes or no, try again.")
+    exit()
+foo_prompt1 = input("Did you eat any food? \n")
+if("y" in foo_prompt1):
+    foo_prompt2 = input("What level of food did you eat? 1, 2, or 3? \n")
+elif("Y" in pow_prompt1):
+    foo_prompt2 = input("What level of food did you eat? 1, 2, or 3? \n")
+elif("n" in foo_prompt1):
+    foo_prompt2 = "0"
+elif("N" in foo_prompt1):
+    foo_prompt2 = "0"
+else:
+    print("Answer the question yes or no, try again.")
+    exit()
+if(foo_prompt2 == "0"):
+    bdam_mod = bdam_mod + 0.
+    bcrit_chance = bcrit_chance + 0.
+elif(foo_prompt2 == "1"):
+    bdam_mod = bdam_mod + .05
+    bcrit_chance = bcrit_chance + .02
+elif(foo_prompt2 == "2"):
+    bdam_mod = bdam_mod + .075
+    bcrit_chance = bcrit_chance + .03
+elif(foo_prompt2 == "3"):
+    bdam_mod = bdam_mod + .1
+    bcrit_chance = bcrit_chance + .04
+else:
+    print("Answer the question 1 through 3, try again.")
+    exit()
+sta_prompt = input("Did you use a crystal ball? \n")
+if("y" in sta_prompt):
+    bmana_max = 20.
+    bdam_mod = bdam_mod + .5
+    bcrit_chance = bcrit_chance + .02
+    bmana_cost_mod = .02
+elif("Y" in sta_prompt):
+    bmana_max = 20.
+    bdam_mod = bdam_mod + .5
+    bcrit_chance = bcrit_chance + .02
+    bmana_cost_mod = .02
+elif("n" in sta_prompt):
+    bmana_max = 0.
+    bdam_mod = bdam_mod + .0
+    bcrit_chance = bcrit_chance + .0
+    bmana_cost_mod = .0
+elif("N" in sta_prompt):
+    bmana_max = 0.
+    bdam_mod = bdam_mod + .0
+    bcrit_chance = bcrit_chance + .0
+    bmana_cost_mod = .0
+else:
+    print("Answer the question yes or no, try again.")
+    exit()
+# modifier related inputs
+# s = suffix related variable
+smana_max = float(input("What is the combined maximum mana additions of your modifiers? \n"))
+sdam_mod_dirty = input("What is the combined damage modifier of your modifiers? \n")
+if("%" in sdam_mod_dirty):
+    sdam_mod = float(sdam_mod_dirty.strip("%")) / 100
+elif("." in sdam_mod_dirty):
+    sdam_mod = float(sdam_mod_dirty)
+else:
+    sdam_mod = float(sdam_mod_dirty) / 100
+scrit_chance_dirty = input("what is the combined crit chance modifier of your modifiers? \n")
+if("%" in scrit_chance_dirty):
+    scrit_chance = float(scrit_chance_dirty.strip("%")) / 100
+elif("." in scrit_chance_dirty):
+    scrit_chance = float(scrit_chance_dirty)
+else:
+    scrit_chance = float(scrit_chance_dirty) / 100
+smana_cost_dirty = input("what is the combined mana cost modifier of your modifiers? \n")
+if("%" in smana_cost_dirty):
+    smana_cost = abs(float(smana_cost_dirty.strip("%"))) / 100
+elif("." in smana_cost_dirty):
+    smana_cost = abs(float(smana_cost_dirty))
+else:
+    smana_cost = abs(float(smana_cost_dirty)) / 100
+# combining variables
+dam = wdam * (1 + cdam_mod + adam_mod + bdam_mod + sdam_mod)
+mana_cost = wmana_cost * (1 - cmana_cost_mod - amana_cost_mod - bmana_cost_mod - smana_cost)
+crit_chance = wcrit_chance + ccrit_chance + acrit_chance + bcrit_chance + scrit_chance
+mana_max = gmana_max + cmana_max + amana_max + bmana_max + smana_max
+use_tick = wuse_tick
+# first level calculations
+# m = per mana_max
+crit_dam = dam * 2
+mnum = mana_max / mana_cost
+use_time = use_tick / 60
+# second level calculations
+mcrit_num = mnum * crit_chance
+muse_time = mnum * use_time
+# third level calculations
+mdam = (mnum - mcrit_num) * dam + mcrit_num * crit_dam
+dps = mdam / muse_time
+print(f"The damage per bar of mana of your build is \n{mdam:.0f}")
+print(f"And the damage per second of your build is \n{dps:.0f}")
